@@ -1,5 +1,27 @@
 - status: accepted
   type: conference
+  venue: AAAI
+  year: 2027
+  venue_url: https://aaai.org/conference/aaai/aaai-27/
+  title: "SCOPE: Entanglement Frontier Escape for Source-Free Class Unlearning"
+  authors: ["J Cai", "D Kim", "SI Choi", "J Park", "C Jin", "D Kim", "C Joo*"]
+  ccf: "A"
+  bk: "BK+ IF 4"
+  topic: "Machine Unlearning"
+
+- status: accepted
+  type: conference
+  venue: AAAI
+  year: 2027
+  venue_url: https://aaai.org/conference/aaai/aaai-27/
+  title: "Forgetting Without Raw Images: Machine Unlearning from Compressed Reconstructions"
+  authors: ["J Park", "J Cai", "SI Choi", "C Joo*"]
+  ccf: "A"
+  bk: "BK+ IF 4"
+  topic: "Machine Unlearning"
+
+- status: accepted
+  type: conference
   venue: NeurIPS
   year: 2026
   venue_url: https://neurips.cc/Conferences/2026
@@ -66,4 +88,4 @@
 - status: review
   type: conference
   year: 2026
-  count: 6
+  count: 4
