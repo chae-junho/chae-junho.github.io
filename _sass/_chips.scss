@@ -77,7 +77,8 @@ a.pub-badge,
   white-space: nowrap;
 }
 
-.pub-list .pub-tag--ccf-a {
+.pub-list .pub-tag--ccf-a,
+.pub-list .pub-tag--bk {
   color: $accent;
   background: #fff;
   box-shadow: inset 0 0 0 1px $accent;
