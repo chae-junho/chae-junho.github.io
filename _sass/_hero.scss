@@ -68,15 +68,9 @@
 .more blockquote {
   -webkit-hyphens: auto;
   hyphens: auto;
+  text-align: justify;
+  text-justify: inter-word;
   text-wrap: pretty;
-}
-
-@media (min-width: $tablet) {
-  .hero .hero__text p,
-  .more blockquote {
-    text-align: justify;
-    text-justify: inter-word;
-  }
 }
 
 .hero .hero__text:lang(zh) p {
@@ -85,13 +79,8 @@
   text-justify: inter-character;
 }
 
-.hero .hero__text:lang(ko) p {
-  text-align: left;
-}
-
 @supports (text-justify: inter-character) {
   .hero .hero__text:lang(ko) p {
-    text-align: justify;
     text-justify: inter-character;
   }
 }
