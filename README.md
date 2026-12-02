@@ -88,6 +88,7 @@ Scripts: `assets/js/main.js` joins the files of `_includes/js/` into one script.
 options: `NavBar` (the glass top bar, made of `NavGlass`, `NavLens`, `NavPager` and `OverflowMenu`), `ScrollSpy`,
 `InPageLinks`, `Reveal` with `SectionBand` and `SectionJump`, `Fold`, `GlassRefraction`, `LanguageSwitch`,
 `PubFilter` (the buttons above the papers and the patents; it and `LanguageSwitch` share the sliding pill `SegmentThumb`), `AccentPicker`,
+`FitRow` (keeps the language and color row on one line by shrinking it),
 `VisitorGlobe`, and `Site`, which creates and connects them. A class that is not needed can be left out of
 `main.js` and of `Site`.
 

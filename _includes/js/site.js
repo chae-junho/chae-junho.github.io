@@ -29,6 +29,7 @@ class Site {
     const filters = this.attempt(() => PubFilter.createAll(document, { shownClass: reveal ? reveal.shownClass : null })) || [];
     filters.forEach((filter) => this.attempt(() => filter.start()));
     const tint = new GlobeTint();
+    this.attempt(() => this.startToolRow());
     this.attempt(() => this.startLanguageSwitch(reveal));
     this.attempt(() => this.startAccentPicker(tint));
     this.attempt(() => this.startVisitors(tint));
@@ -51,6 +52,13 @@ class Site {
     } catch (error) {
       console.error(error);
       return null;
+    }
+  }
+
+  startToolRow() {
+    const row = document.querySelector('.hero__tools');
+    if (row) {
+      new FitRow(row, { fitClass: 'hero__tools--fit' }).start();
     }
   }
 

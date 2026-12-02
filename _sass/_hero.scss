@@ -10,6 +10,14 @@
   margin: 0 0 0.9em;
 }
 
+.hero__tools--fit {
+  flex-wrap: nowrap;
+
+  > * {
+    flex: none;
+  }
+}
+
 .lang-switch {
   display: flex;
   align-items: center;

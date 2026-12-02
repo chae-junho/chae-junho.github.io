@@ -24,6 +24,7 @@ layout: null
 {% include js/glass-refraction.js %}
 {% include js/phd-year.js %}
 {% include js/preference.js %}
+{% include js/fit-row.js %}
 {% include js/segment-thumb.js %}
 {% include js/language-switch.js %}
 {% include js/pub-filter.js %}
