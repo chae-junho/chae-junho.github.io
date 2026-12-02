@@ -52,7 +52,7 @@ publications.yml: `status` is accepted or review; `type` is conference or journa
 the name set as `me` in `_config.yml` is bold); `ccf` is A, B, C or none; `bk` is free text; `impact_factor` and `scie`
 make one tag ("SCIE, IF 8.2"); `topic`. A row with `status: review` and a `count` stands for papers under review.
 The buttons above the papers count themselves: first, second and corresponding author from the place of the name set as
-`me` in `authors` and a trailing `*` on it, then each CCF level from `ccf` and SCIE from `scie`. A button with no paper
+`me` in `authors` and a trailing `*` on it, then CCF A, B and C from `ccf` and SCIE from `scie`. A button with no paper
 is not shown.
 
 patents.yml: `kind` is patent or software; `year`; `title`; `url`; `authors`; `topic`. A row with `status: review` and a

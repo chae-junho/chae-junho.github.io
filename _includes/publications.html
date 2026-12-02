@@ -19,10 +19,10 @@
 <li data-roles=""><span class="pub-badge pub-badge--review">Under Review ×{{ r.count }}</span><div class="pub__body"><span class="pub__title">{{ r.type | capitalize }} papers, {{ r.year }}</span></div></li>
 {%- endfor %}
 {%- endcapture -%}
-{%- assign ccf_levels = "A,B,C,none" | split: "," -%}
-{%- assign ccf_any_n = accepted | where_exp: "p", "p.ccf" | size -%}
+{%- assign ccf_levels = "A,B,C" | split: "," -%}
 {%- assign scie_n = accepted | where: "scie", true | size -%}
-{%- assign kind_n = ccf_any_n | plus: scie_n -%}
+{%- assign kind_n = scie_n -%}
+{%- for level in ccf_levels -%}{%- assign level_n = accepted | where: "ccf", level | size -%}{%- assign kind_n = kind_n | plus: level_n -%}{%- endfor -%}
 {%- assign filter_n = first_n | plus: second_n | plus: corresponding_n | plus: kind_n -%}
 {%- if filter_n > 0 %}
 <div class="pub-filter" role="group" aria-label="Filter papers" aria-controls="publication-list">

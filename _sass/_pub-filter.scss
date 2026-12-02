@@ -55,6 +55,24 @@
   gap: 0.55em;
 }
 
+@supports (overflow-x: clip) {
+  .pub-filter {
+    margin-inline: -0.4em;
+    padding-inline: 0.4em;
+    overflow-x: clip;
+  }
+
+  .pub-filter__group + .pub-filter__group::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: 1.05em;
+    margin: 0 calc(0.075em - 0.5px) 0 calc(-0.625em - 0.5px);
+    background: fade($ink, 0.3);
+  }
+}
+
 .pub-filter__thumb {
   @include segmented-thumb;
   background: $tint-94;
