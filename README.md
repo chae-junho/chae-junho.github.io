@@ -51,9 +51,13 @@ publications.yml: `status` is accepted or review; `type` is conference or journa
 (`oral: true` adds "Oral"); `venue_url`; `title`; `title_url` adds a DOI or PDF link; `authors` (a trailing `*` is kept,
 the name set as `me` in `_config.yml` is bold); `ccf` is A, B, C or none; `bk` is free text; `impact_factor` and `scie`
 make one tag ("SCIE, IF 8.2"); `topic`. A row with `status: review` and a `count` stands for papers under review.
+The buttons above the papers count themselves: first, second and corresponding author from the place of the name set as
+`me` in `authors` and a trailing `*` on it, then each CCF level from `ccf` and SCIE from `scie`. A button with no paper
+is not shown.
 
 patents.yml: `kind` is patent or software; `year`; `title`; `url`; `authors`; `topic`. A row with `status: review` and a
 `count` stands for filings under review.
+The buttons above the patents count each `kind`.
 
 projects.yml: `agency` (projects with the same agency are counted together in the opening text); `badge_extra`;
 `title` and `title_ko`; `from` and `to`; `since`; `role` with `role_ko` and `role_zh`; `program`; `topics`.
@@ -83,7 +87,8 @@ curves and sizes in `_tokens.scss`.
 Scripts: `assets/js/main.js` joins the files of `_includes/js/` into one script. Each file is one class with its own
 options: `NavBar` (the glass top bar, made of `NavGlass`, `NavLens`, `NavPager` and `OverflowMenu`), `ScrollSpy`,
 `InPageLinks`, `Reveal` with `SectionBand` and `SectionJump`, `Fold`, `GlassRefraction`, `LanguageSwitch`,
-`AccentPicker`, `VisitorGlobe`, and `Site`, which creates and connects them. A class that is not needed can be left out of
+`PubFilter` (the buttons above the papers and the patents; it and `LanguageSwitch` share the sliding pill `SegmentThumb`), `AccentPicker`,
+`VisitorGlobe`, and `Site`, which creates and connects them. A class that is not needed can be left out of
 `main.js` and of `Site`.
 
 ## Icons

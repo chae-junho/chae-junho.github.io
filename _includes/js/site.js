@@ -8,7 +8,7 @@ class Site {
   }
 
   static clean() {
-    document.querySelectorAll('.nav-glass, .nav-indicator, .nav-page, .section-glow, .globe-stage, .mmvst_outer, #mmvst_globe, .lang-switch__thumb, .accent-picker__thumb').forEach((element) => element.remove());
+    document.querySelectorAll('.nav-glass, .nav-indicator, .nav-page, .section-glow, .globe-stage, .mmvst_outer, #mmvst_globe, .lang-switch__thumb, .pub-filter__thumb, .accent-picker__thumb').forEach((element) => element.remove());
     const refraction = document.getElementById('glass-refraction');
     if (refraction && refraction.ownerSVGElement) {
       refraction.ownerSVGElement.remove();
@@ -26,6 +26,8 @@ class Site {
       sidebarSelector: '.sidebar',
       headingSelector: HEADING,
     }));
+    const filters = this.attempt(() => PubFilter.createAll(document, { shownClass: reveal ? reveal.shownClass : null })) || [];
+    filters.forEach((filter) => this.attempt(() => filter.start()));
     const tint = new GlobeTint();
     this.attempt(() => this.startLanguageSwitch(reveal));
     this.attempt(() => this.startAccentPicker(tint));

@@ -6,19 +6,11 @@ class LanguageSwitch {
     this.preference = new Preference(storageKey);
     this.codes = codes;
     this.onChange = onChange;
-    this.thumb = document.createElement('span');
-    this.thumb.className = 'lang-switch__thumb';
-    this.thumb.setAttribute('aria-hidden', 'true');
-    this.placed = false;
+    this.thumb = new SegmentThumb(this.group, { className: 'lang-switch__thumb', slidingClass: 'lang-switch--slide' });
   }
 
   start() {
-    this.group.insertBefore(this.thumb, this.group.firstChild);
-    window.addEventListener('resize', () => this.slide());
-    window.addEventListener('load', () => this.slide());
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => this.slide());
-    }
+    this.thumb.start();
     this.show(this.initialCode());
     this.buttons.forEach((button) => {
       button.addEventListener('click', () => this.choose(button.getAttribute('data-lang')));
@@ -48,25 +40,6 @@ class LanguageSwitch {
     this.buttons.forEach((button) => {
       button.setAttribute('aria-pressed', button.getAttribute('data-lang') === code ? 'true' : 'false');
     });
-    this.slide();
-  }
-
-  slide() {
-    const active = this.group.querySelector('button[aria-pressed="true"]');
-    if (!active || !active.offsetWidth) {
-      return;
-    }
-    const apply = () => {
-      this.thumb.style.width = active.offsetWidth + 'px';
-      this.thumb.style.height = active.offsetHeight + 'px';
-      this.thumb.style.transform = 'translate(' + active.offsetLeft + 'px, ' + active.offsetTop + 'px)';
-    };
-    if (this.placed) {
-      apply();
-      return;
-    }
-    this.group.classList.add('lang-switch--slide');
-    Dom.withoutTransition(this.thumb, apply);
-    this.placed = true;
+    this.thumb.slide();
   }
 }

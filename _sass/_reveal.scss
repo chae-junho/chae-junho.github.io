@@ -1,6 +1,6 @@
 $reveal-targets: ".sidebar .author__avatar", ".sidebar .author__content > *", ".sidebar .author__urls > li", ".visitors",
   ".hero .hero__text > p", ".page__content > h1", ".page__content > h2", ".page__content > p",
-  ".page__content > details", ".page__content .pub-list--grid > li > *",
+  ".page__content > details", ".page__content .pub-filter", ".page__content .pub-list--grid > li > *",
   ".page__content .pub-list:not(.pub-list--grid) > li", ".page__content .school-block__logos";
 
 $reveal-selector: join-with-commas($reveal-targets);

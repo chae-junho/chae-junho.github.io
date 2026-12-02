@@ -16,6 +16,7 @@ $themes: ({% for theme in site.data.themes %}"{{ theme.id }}": {{ theme.accent }
 @import "icons";
 @import "chips";
 @import "lists";
+@import "pub-filter";
 @import "fold";
 @import "school-block";
 @import "hero";

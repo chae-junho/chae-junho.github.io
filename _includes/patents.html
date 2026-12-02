@@ -5,8 +5,23 @@
     {%- if a contains "*" -%}{%- assign has_star = true -%}{%- endif -%}
   {%- endfor -%}
 {%- endfor -%}
+{%- assign patent_rows = site.data.patents | where_exp: "p", "p.status != 'review'" -%}
+{%- assign patent_kinds = "patent,software" | split: "," -%}
+{%- if patent_rows.size > 0 %}
+<div class="pub-filter" role="group" aria-label="Filter patents and software copyrights" aria-controls="patent-list">
+<span class="pub-filter__group">
+<button type="button" data-filter="all" aria-pressed="true">All ×{{ patent_rows | size }}</button>
+{%- for kind in patent_kinds -%}
+{%- assign kind_n = patent_rows | where: "kind", kind | size -%}
+{%- if kind_n > 0 %}
+<button type="button" data-filter="{{ kind }}" aria-pressed="false">{% if kind == "software" %}Software{% else %}Patent{% endif %} ×{{ kind_n }}</button>
+{%- endif -%}
+{%- endfor %}
+</span>
+</div>
+{%- endif %}
 {%- if has_star -%}<p class="pub__meta"><sup>*</sup> denotes equal contribution.</p>{%- endif %}
-<ul class="pub-list pub-list--grid pub-list--patents">
+<ul class="pub-list pub-list--grid pub-list--patents pub-list--filtered" id="patent-list">
 {%- for p in site.data.patents %}
 {% include patent-row.html p=p %}
 {%- endfor %}
