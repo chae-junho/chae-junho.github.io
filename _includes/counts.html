@@ -3,7 +3,10 @@
 {%- assign papers_n = accepted | size -%}
 {%- assign review_n = 0 -%}
 {%- for p in pubs -%}{%- if p.status == "review" -%}{%- assign review_n = review_n | plus: p.count -%}{%- endif -%}{%- endfor -%}
-{%- assign ccf_a = accepted | where: "ccf", "A" -%}
+{%- assign ccf_a_all = accepted | where: "ccf", "A" -%}
+{%- assign ccf_a = "" | split: "" -%}
+{%- for v in site.venue_order -%}{%- assign hit = ccf_a_all | where: "venue", v -%}{%- assign ccf_a = ccf_a | concat: hit -%}{%- endfor -%}
+{%- for p in ccf_a_all -%}{%- unless site.venue_order contains p.venue -%}{%- assign ccf_a = ccf_a | push: p -%}{%- endunless -%}{%- endfor -%}
 {%- assign ccf_a_n = ccf_a | size -%}
 {%- assign ccf_a_venues = ccf_a | group_by: "venue" -%}
 {%- assign ccf_a_orals = ccf_a | where: "oral", true -%}

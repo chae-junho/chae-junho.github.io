@@ -4,6 +4,7 @@ description: "Focusing on machine unlearning and AI applications. Native-level C
 url: https://chae-junho.github.io
 baseurl: ""
 me: "J Cai"
+venue_order: [NeurIPS, AAAI]
 visitor_globe_url: "https://mapmyvisitors.com/globe.js?d=4zSjajbb3_Ic7lmO_NtdPgAowE3L4QJZqk6GfdWOQAI"
 visit_proxy_url: "https://visits.junhaocai01.workers.dev/"
 visit_log_url: "https://raw.githubusercontent.com/chae-junho/chae-junho.github.io/data/visits.json"

@@ -26,6 +26,7 @@ text (papers, patents, projects).
 | Top menu | `_data/navigation.yml` |
 | Name, bio, email, profile links | `_config.yml`, `_data/links.yml` |
 | Opening text | `_includes/intro-en.html`, `intro-ko.html`, `intro-zh.html` |
+| Order of the conferences named in the opening text | `venue_order` in `_config.yml` |
 | Photo, also the picture of shared links | `images/profile-avatar.jpg` |
 | Colors to choose from | `_data/themes.yml` (the first one is the default) |
 
