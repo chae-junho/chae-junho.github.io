@@ -1,0 +1,1 @@
+The icon outlines in icons.yml come from Font Awesome Free 5.5.0 (icons under CC BY 4.0, https://fontawesome.com/license/free) and Academicons 1.8.0 (SIL Open Font License 1.1).
