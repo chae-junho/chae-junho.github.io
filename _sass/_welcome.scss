@@ -1,4 +1,4 @@
-$welcome-stay: 1.7s;
+$welcome-stay: 1.75s;
 
 .welcome {
   display: none;
@@ -17,22 +17,14 @@ $welcome-stay: 1.7s;
   }
 }
 
-@keyframes welcome-appear {
+@keyframes welcome-grow {
   from {
     opacity: 0;
+    transform: scale(0.72);
   }
 
   to {
     opacity: 1;
-  }
-}
-
-@keyframes welcome-draw {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
     transform: none;
   }
 }
@@ -40,7 +32,7 @@ $welcome-stay: 1.7s;
 @keyframes welcome-rise {
   from {
     opacity: 0;
-    transform: translateY(0.55rem);
+    transform: translateY(0.5em);
   }
 
   to {
@@ -49,26 +41,42 @@ $welcome-stay: 1.7s;
   }
 }
 
-@keyframes welcome-wave {
-  from,
+@keyframes welcome-settle {
   to {
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-wave {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  22% {
+    opacity: 1;
     transform: none;
   }
 
-  20% {
-    transform: rotate(16deg);
+  38% {
+    transform: rotate(18deg);
   }
 
-  40% {
-    transform: rotate(-9deg);
+  54% {
+    transform: rotate(-10deg);
   }
 
-  60% {
-    transform: rotate(13deg);
+  70% {
+    transform: rotate(14deg);
   }
 
-  80% {
+  86% {
     transform: rotate(-5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -86,9 +94,110 @@ html[data-welcome] .welcome {
 }
 
 html[data-welcome-wait] .welcome,
-html[data-welcome-wait] .welcome *,
-html[data-welcome-wait] .welcome *::after {
+html[data-welcome-wait] .welcome * {
   animation-play-state: paused !important;
+}
+
+.welcome__page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+
+.welcome__card {
+  padding: 0 1rem 6vh;
+  font-family: $serif;
+  text-align: center;
+}
+
+.welcome__photo {
+  position: relative;
+  display: block;
+  width: clamp(6.6rem, 28vw, 8.8rem);
+  margin: 0 auto clamp(1.5rem, 5.6vw, 2.1rem);
+  aspect-ratio: 1;
+  animation: welcome-grow 0.8s $ease both;
+
+  @supports (animation-timing-function: linear(0, 1)) {
+    animation: welcome-grow 0.95s $spring-soft both;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 12% 10% -2%;
+    border-radius: 50%;
+    box-shadow: 0 1.1rem 2.2rem fade($ink, 0.3);
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: $tint;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px fade($ink, 0.08);
+    object-fit: cover;
+  }
+}
+
+.welcome__words {
+  display: none;
+
+  p {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  &:lang(ko) {
+    font-family: "Times New Roman", "Tinos", Times, $cjk-ko, serif;
+  }
+
+  &:lang(zh) {
+    font-family: "Times New Roman", "Tinos", Times, $cjk-zh, serif;
+  }
+
+  &:lang(zh-Hant) {
+    font-family: "Times New Roman", "Tinos", Times, "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK TC", "Noto Serif TC", $cjk-zh, serif;
+  }
+}
+
+@each $lang in en, ko, zh, zh-Hant {
+  html[data-welcome="#{$lang}"] .welcome__words[lang="#{$lang}"] {
+    display: block;
+  }
+}
+
+.welcome__hello {
+  font-size: clamp(1.6rem, 7.2vw, 3.2rem);
+  line-height: 1.3;
+
+  &:lang(ko) {
+    font-size: clamp(1.4rem, 6.3vw, 2.9rem);
+  }
+}
+
+.welcome__word {
+  display: inline-block;
+  animation: welcome-rise 0.7s $ease calc(0.16s + var(--n) * 0.045s) both;
+}
+
+.welcome__hand {
+  display: inline-block;
+  font-size: 0.88em;
+  transform-origin: 70% 80%;
+  animation: welcome-wave 1.15s ease-in-out 0.45s both;
+}
+
+.welcome__words .welcome__wish {
+  margin-top: 0.5rem;
+  color: $muted;
+  font-size: clamp(1.06rem, 4.4vw, 1.45rem);
+  line-height: 1.45;
+  animation: welcome-rise 0.7s $ease 0.48s both;
 }
 
 html[data-welcome] .welcome--bloom {
@@ -99,9 +208,15 @@ html[data-welcome] .welcome--bloom {
     background: none;
   }
 
-  .welcome__paper p,
-  .welcome__hand {
+  .welcome__photo,
+  .welcome__word,
+  .welcome__hand,
+  .welcome__wish {
     animation: none;
+  }
+
+  .welcome__photo::before {
+    animation: welcome-settle 0.4s $ease both;
   }
 }
 
@@ -116,153 +231,11 @@ html[data-bloom] #main * {
   transition: none !important;
 }
 
-.welcome__page {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #fff;
-}
-
-.welcome__stamp {
-  position: absolute;
-  top: 50%;
-  left: max(0.55rem, calc(50vw - 31rem));
-  color: $faint;
-  font-family: $serif;
-  font-size: clamp(0.92rem, 3.3vw, 1.3rem);
-  line-height: 1;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
-  animation: welcome-appear 0.7s $ease 0.35s both;
-}
-
-.welcome__paper {
-  display: none;
-  width: min(40rem, 78vw);
-  font-family: $serif;
-  text-align: center;
-
-  p {
-    margin: 0;
-    animation: welcome-rise 0.55s $ease both;
-  }
-
-  &:lang(ko) {
-    font-family: "Times New Roman", "Tinos", Times, $cjk-ko, serif;
-    word-break: keep-all;
-  }
-
-  &:lang(zh) {
-    font-family: "Times New Roman", "Tinos", Times, $cjk-zh, serif;
-  }
-
-  &:lang(zh-Hant) {
-    font-family: "Times New Roman", "Tinos", Times, "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK TC", "Noto Serif TC", $cjk-zh, serif;
-  }
-}
-
-@each $lang in en, ko, zh, zh-Hant {
-  html[data-welcome="#{$lang}"] .welcome__paper[lang="#{$lang}"] {
-    display: block;
-  }
-}
-
-.welcome__rule {
-  display: block;
-  height: 1px;
-  background: $accent;
-  transform-origin: 0 50%;
-  animation: welcome-draw 0.55s $ease 0.16s both;
-}
-
-.welcome__rule--thick {
-  height: 4px;
-  animation-delay: 0s;
-}
-
-.welcome__paper .welcome__title {
-  margin: 1.15rem 0 1.1rem;
-  font-size: clamp(2.25rem, 9.4vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1.2;
-  animation-delay: 0.14s;
-
-  &:lang(zh) {
-    letter-spacing: 0.1em;
-  }
-}
-
-.welcome__title-words {
-  display: inline-block;
-}
-
-.welcome__hand {
-  display: inline-block;
-  font-size: 0.82em;
-  font-weight: 400;
-  letter-spacing: 0;
-  transform-origin: 70% 80%;
-  animation: welcome-wave 1s ease-in-out 0.62s both;
-}
-
-.welcome__paper .welcome__author {
-  margin-top: 1.5rem;
-  font-size: clamp(1.2rem, 4.8vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.3;
-  animation-delay: 0.34s;
-}
-
-.welcome__paper .welcome__place {
-  margin-top: 0.1rem;
-  color: $ink-2;
-  font-size: clamp(1.02rem, 4.1vw, 1.22rem);
-  line-height: 1.35;
-  animation-delay: 0.4s;
-}
-
-.welcome__paper .welcome__heading {
-  margin: 1.55rem 0 0.4rem;
-  font-size: clamp(1.1rem, 4.4vw, 1.3rem);
-  font-weight: 700;
-  line-height: 1.3;
-  animation-delay: 0.5s;
-}
-
-.welcome__paper .welcome__abstract {
-  font-size: clamp(1.1rem, 4.4vw, 1.34rem);
-  line-height: 1.55;
-  animation-delay: 0.58s;
-
-  span {
-    display: block;
-    text-wrap: balance;
-  }
-}
-
-@media (max-height: 30em) and (orientation: landscape) {
-  .welcome__paper .welcome__title {
-    margin: 0.7rem 0;
-    font-size: 2.2rem;
-  }
-
-  .welcome__paper .welcome__author {
-    margin-top: 0.8rem;
-  }
-
-  .welcome__paper .welcome__heading {
-    margin-top: 0.8rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html[data-welcome] .welcome {
     animation: welcome-fade 0.6s ease $welcome-stay both !important;
   }
 
-  .welcome .welcome__page,
   .welcome .welcome__page * {
     animation: none !important;
   }

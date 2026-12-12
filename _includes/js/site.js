@@ -28,11 +28,10 @@ class Site {
     }));
     const filters = this.attempt(() => PubFilter.createAll(document, { shownClass: reveal ? reveal.shownClass : null })) || [];
     filters.forEach((filter) => this.attempt(() => filter.start()));
-    const tint = new GlobeTint();
     this.attempt(() => this.startToolRow());
     this.attempt(() => this.startLanguageSwitch(reveal));
-    this.attempt(() => this.startAccentPicker(tint));
-    this.attempt(() => this.startVisitors(tint));
+    this.attempt(() => this.startAccentPicker());
+    this.attempt(() => this.startVisitors());
     this.attempt(() => this.startNavigation(reveal));
     this.enter(reveal);
     const gate = this.attempt(() => CopyGate.create(() => new PageSaver().run()));
@@ -87,21 +86,21 @@ class Site {
     }
   }
 
-  startAccentPicker(tint) {
+  startAccentPicker() {
     const group = document.querySelector('.accent-picker');
     if (group) {
-      new AccentPicker(group, { onChange: () => tint.follow(900) }).start();
+      new AccentPicker(group).start();
     }
   }
 
-  startVisitors(tint) {
+  startVisitors() {
     const column = document.querySelector('.sidebar');
     const sticky = column ? new StickyColumn(column, { wideQuery: LARGE_SCREEN, watched: '.profile_box' }) : null;
     const box = document.querySelector('.visitors');
     const globe = box && VisitorGlobe.create({
       wideQuery: LARGE_SCREEN,
       widgetUrl: box.getAttribute('data-widget'),
-      tint,
+      tint: new GlobeTint(),
       onLayout: () => sticky && sticky.update(),
     });
     if (sticky) {

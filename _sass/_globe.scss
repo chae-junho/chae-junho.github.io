@@ -87,6 +87,11 @@ $globe-gap: roomy(0.36rem, 0.046, 1.2rem);
     will-change: transform;
   }
 
+  .is-tinted {
+    background-color: var(--globe-land);
+    background-image: none !important;
+  }
+
   .clstr_old,
   .clstr_new {
     fill: #fff;
