@@ -2,6 +2,11 @@
   @return unquote("color-mix(in srgb, #{$color} #{percentage($alpha)}, transparent)");
 }
 
+@function roomy($tight, $share, $full: null) {
+  $size: "calc(#{$tight} + var(--room) * #{$share})";
+  @return unquote(if($full, "min(#{$full}, #{$size})", $size));
+}
+
 @function join-with-commas($list) {
   $out: "";
   @each $item in $list {

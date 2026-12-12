@@ -1,11 +1,13 @@
 class StickyColumn {
-  constructor(column, { wideQuery, watched, slack = 3, freeClass = 'sidebar--free', fillClass = 'sidebar--fill', measureClass = 'sidebar--measuring' }) {
+  constructor(column, { wideQuery, watched, slack = 1, margin = 8, fillClass = 'sidebar--fill', briefClass = 'sidebar--brief', tallClass = 'sidebar--tall', measureClass = 'sidebar--measuring' }) {
     this.column = column;
     this.wide = window.matchMedia(wideQuery);
     this.watched = watched;
     this.slack = slack;
-    this.freeClass = freeClass;
+    this.margin = margin;
     this.fillClass = fillClass;
+    this.briefClass = briefClass;
+    this.tallClass = tallClass;
     this.measureClass = measureClass;
   }
 
@@ -15,22 +17,34 @@ class StickyColumn {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => this.update());
     }
-    const content = this.column.querySelector(this.watched);
-    if (content && window.ResizeObserver) {
-      new ResizeObserver(() => this.update()).observe(content);
+    if (window.ResizeObserver) {
+      const watch = new ResizeObserver(() => this.update());
+      [this.column, this.column.querySelector(this.watched)].filter(Boolean).forEach((element) => watch.observe(element));
     }
     this.update();
   }
 
+  fits() {
+    const last = this.column.lastElementChild;
+    return last.offsetTop + last.offsetHeight <= this.column.clientHeight + this.slack;
+  }
+
   update() {
-    this.column.classList.remove(this.freeClass, this.fillClass);
+    const classes = this.column.classList;
+    classes.remove(this.fillClass, this.briefClass, this.tallClass);
+    this.column.style.removeProperty('top');
     if (!this.wide.matches) {
       return;
     }
-    this.column.classList.add(this.measureClass);
-    const offset = parseFloat(getComputedStyle(this.column).top) || 0;
-    const fits = this.column.offsetHeight + offset + this.slack <= window.innerHeight;
-    this.column.classList.remove(this.measureClass);
-    this.column.classList.add(fits ? this.fillClass : this.freeClass);
+    classes.add(this.fillClass, this.measureClass);
+    if (!this.fits()) {
+      classes.add(this.briefClass);
+    }
+    if (!this.fits()) {
+      classes.remove(this.fillClass);
+      classes.add(this.tallClass);
+      this.column.style.top = window.innerHeight - this.column.offsetHeight - this.margin + 'px';
+    }
+    classes.remove(this.measureClass);
   }
 }

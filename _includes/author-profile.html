@@ -13,7 +13,7 @@
   <div class="author__urls-wrapper">
     <ul class="author__urls">
       {%- if site.description %}
-      <li><div class="author__description">{{ site.description }}</div></li>
+      <li class="author__summary"><div class="author__description">{{ site.description }}</div></li>
       {%- endif %}
       {%- include author-links.html author=author %}
     </ul>

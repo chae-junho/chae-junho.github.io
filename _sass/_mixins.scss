@@ -6,6 +6,14 @@
   }
 }
 
+@mixin sidebar-room($from) {
+  --room: clamp(0rem, calc(100vh - #{$from}), #{$sidebar-spare});
+
+  @supports (height: 100svh) {
+    --room: clamp(0rem, calc(100svh - #{$from}), #{$sidebar-spare});
+  }
+}
+
 @mixin glass-surface($fill: true) {
   @if $fill {
     background: $glass-fill;

@@ -37,17 +37,23 @@
   }
 
   @media (min-width: $wide-screen) {
+    @include sidebar-room($sidebar-tight);
     position: sticky;
     top: $sidebar-top;
 
-    &.sidebar--free {
-      position: static !important;
+    &.sidebar--brief {
+      @include sidebar-room($sidebar-brief);
+
+      .author__summary {
+        display: none;
+      }
     }
 
     &.sidebar--fill {
       display: flex;
       flex-direction: column;
       height: calc(100vh - #{$sidebar-top});
+      height: calc(100svh - #{$sidebar-top});
 
       .profile_box {
         flex: none;
@@ -57,7 +63,6 @@
         display: flex;
         flex: 1 1 auto;
         flex-direction: column;
-        min-height: 0;
       }
     }
   }
@@ -76,6 +81,7 @@
 
   @media (min-width: $wide-screen) {
     display: block;
+    font-size: roomy(0.94em, 0.004, 1em);
   }
 }
 
@@ -122,8 +128,8 @@
   word-break: keep-all;
 
   @media (min-width: $wide-screen) {
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: roomy(4px, 0.022, 10px);
+    margin-bottom: roomy(4px, 0.022, 10px);
   }
 }
 
@@ -140,8 +146,8 @@
   margin: 0;
 
   @media (min-width: $wide-screen) {
-    margin-top: 10px;
-    margin-bottom: 20px;
+    margin-top: roomy(4px, 0.022, 10px);
+    margin-bottom: roomy(8px, 0.044, 20px);
   }
 }
 
@@ -303,8 +309,19 @@
 
 @media (min-width: $wide-screen) {
   .sidebar .author__avatar img {
+    width: roomy(5.6rem, 0.238);
+    min-width: 0;
     max-width: 10rem;
     border-color: $rule;
+  }
+
+  .sidebar .author__description {
+    margin-bottom: roomy(0.45em, 0.036, 1em);
+    font-size: roomy(0.88em, 0.008, 1em);
+  }
+
+  .sidebar .author__urls > li {
+    margin-bottom: roomy(0.02em, 0.034, 0.5em);
   }
 
   .sidebar .author__urls a {

@@ -1,4 +1,6 @@
 $globe-width: 7.5rem;
+$globe-least: 4.5rem;
+$globe-gap: roomy(0.36rem, 0.046, 1.2rem);
 
 .visitors {
   text-align: center;
@@ -122,20 +124,29 @@ $globe-width: 7.5rem;
 }
 
 @media (min-width: $wide-screen) {
-  .sidebar--free .visitors {
-    padding: 1.4em 0;
+  .sidebar .visitors {
+    margin-top: roomy(0.5em, 0.06, 1.4em);
+    padding: $globe-gap 0;
+  }
+
+  .sidebar .visitors__size {
+    width: roomy($globe-least, 0.162, $globe-width);
   }
 
   .sidebar--fill .visitors {
-    padding: 1em 0;
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
     justify-content: center;
+    min-height: 7.6rem;
+    padding: 0;
     container-type: size;
   }
 
-  .sidebar--fill .visitors__size {
-    width: clamp(#{$globe-width}, 36cqh, 10rem);
+  @supports (width: 1cqh) {
+    .sidebar--fill .visitors__size {
+      --free: calc(100cqh - 2 * #{$globe-gap});
+      width: unquote("clamp(#{$globe-least}, min(max(#{$globe-width}, var(--free) * 0.36), (var(--free) - 1.9rem) / 1.085), 10rem)");
+    }
   }
 }
