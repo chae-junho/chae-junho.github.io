@@ -1,10 +1,11 @@
 class LanguageSwitch {
-  constructor(hero, { storageKey = 'hero-lang', codes = ['en', 'ko', 'zh'], onChange = () => {} } = {}) {
+  constructor(hero, { root = document.documentElement, attribute = 'data-device-lang', onChange = () => {} } = {}) {
     this.hero = hero;
+    this.root = root;
+    this.attribute = attribute;
     this.group = hero.querySelector('.lang-switch__group');
     this.buttons = Array.from(hero.querySelectorAll('.lang-switch button'));
-    this.preference = new Preference(storageKey);
-    this.codes = codes;
+    this.codes = this.buttons.map((button) => button.getAttribute('data-lang'));
     this.onChange = onChange;
     this.thumb = new SegmentThumb(this.group, { className: 'lang-switch__thumb', slidingClass: 'lang-switch--slide' });
   }
@@ -18,21 +19,13 @@ class LanguageSwitch {
   }
 
   initialCode() {
-    const saved = this.preference.read();
-    if (this.codes.indexOf(saved) >= 0) {
-      return saved;
-    }
-    const browser = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
-    if (browser.indexOf('ko') === 0) {
-      return 'ko';
-    }
-    return browser.indexOf('zh') === 0 ? 'zh' : 'en';
+    const device = String(this.root.getAttribute(this.attribute)).split('-')[0];
+    return this.codes.indexOf(device) >= 0 ? device : this.codes[0];
   }
 
   choose(code) {
     this.show(code);
     this.onChange(code);
-    this.preference.write(code);
   }
 
   show(code) {

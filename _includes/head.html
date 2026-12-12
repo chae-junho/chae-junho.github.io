@@ -20,10 +20,12 @@
     if (accent && /^[a-z0-9-]{1,24}$/.test(accent)) {
       root.setAttribute('data-accent', accent);
     }
+    var device = String((navigator.languages && navigator.languages[0]) || navigator.language);
+    var language = /^ko\b/i.test(device) ? 'ko' : /^zh\b.*(hant|tw|hk|mo)\b/i.test(device) ? 'zh-Hant' : /^zh\b/i.test(device) ? 'zh' : 'en';
+    root.setAttribute('data-device-lang', language);
     var visit = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (!(visit && visit.type === 'back_forward') && !/[?&]download\b/.test(location.search)) {
-      var device = String((navigator.languages && navigator.languages[0]) || navigator.language);
-      root.setAttribute('data-welcome', /^ko\b/i.test(device) ? 'ko' : /^zh\b.*(hant|tw|hk|mo)\b/i.test(device) ? 'zh-Hant' : /^zh\b/i.test(device) ? 'zh' : 'en');
+      root.setAttribute('data-welcome', language);
       if (document.hidden) {
         root.setAttribute('data-welcome-wait', '');
         document.addEventListener('visibilitychange', function () {
