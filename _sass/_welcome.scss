@@ -1,0 +1,275 @@
+$welcome-stay: 1.7s;
+
+.welcome {
+  display: none;
+}
+
+@keyframes welcome-fade {
+  from,
+  40% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes welcome-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes welcome-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes welcome-wave {
+  from,
+  to {
+    transform: none;
+  }
+
+  20% {
+    transform: rotate(16deg);
+  }
+
+  40% {
+    transform: rotate(-9deg);
+  }
+
+  60% {
+    transform: rotate(13deg);
+  }
+
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+
+html[data-welcome] .welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  overflow: hidden;
+  color: $ink;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: welcome-fade 0.75s $ease $welcome-stay both;
+}
+
+html[data-welcome-wait] .welcome,
+html[data-welcome-wait] .welcome *,
+html[data-welcome-wait] .welcome *::after {
+  animation-play-state: paused !important;
+}
+
+html[data-welcome] .welcome--bloom {
+  pointer-events: none;
+  animation: none;
+
+  .welcome__page {
+    background: none;
+  }
+
+  .welcome__paper p,
+  .welcome__hand {
+    animation: none;
+  }
+}
+
+html[data-bloom],
+html[data-bloom] body {
+  overflow-x: clip;
+}
+
+.welcome--bloom *,
+html[data-bloom] .masthead *,
+html[data-bloom] #main * {
+  transition: none !important;
+}
+
+.welcome__page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+
+.welcome__stamp {
+  position: absolute;
+  top: 50%;
+  left: max(0.55rem, calc(50vw - 31rem));
+  color: $faint;
+  font-family: $serif;
+  font-size: clamp(0.92rem, 3.3vw, 1.3rem);
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  animation: welcome-appear 0.7s $ease 0.35s both;
+}
+
+.welcome__paper {
+  display: none;
+  width: min(40rem, 78vw);
+  font-family: $serif;
+  text-align: center;
+
+  p {
+    margin: 0;
+    animation: welcome-rise 0.55s $ease both;
+  }
+
+  &:lang(ko) {
+    font-family: "Times New Roman", "Tinos", Times, $cjk-ko, serif;
+    word-break: keep-all;
+  }
+
+  &:lang(zh) {
+    font-family: "Times New Roman", "Tinos", Times, $cjk-zh, serif;
+  }
+
+  &:lang(zh-Hant) {
+    font-family: "Times New Roman", "Tinos", Times, "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK TC", "Noto Serif TC", $cjk-zh, serif;
+  }
+}
+
+@each $lang in en, ko, zh, zh-Hant {
+  html[data-welcome="#{$lang}"] .welcome__paper[lang="#{$lang}"] {
+    display: block;
+  }
+}
+
+.welcome__rule {
+  display: block;
+  height: 1px;
+  background: $accent;
+  transform-origin: 0 50%;
+  animation: welcome-draw 0.55s $ease 0.16s both;
+}
+
+.welcome__rule--thick {
+  height: 4px;
+  animation-delay: 0s;
+}
+
+.welcome__paper .welcome__title {
+  margin: 1.15rem 0 1.1rem;
+  font-size: clamp(2.25rem, 9.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  animation-delay: 0.14s;
+
+  &:lang(zh) {
+    letter-spacing: 0.1em;
+  }
+}
+
+.welcome__title-words {
+  display: inline-block;
+}
+
+.welcome__hand {
+  display: inline-block;
+  font-size: 0.82em;
+  font-weight: 400;
+  letter-spacing: 0;
+  transform-origin: 70% 80%;
+  animation: welcome-wave 1s ease-in-out 0.62s both;
+}
+
+.welcome__paper .welcome__author {
+  margin-top: 1.5rem;
+  font-size: clamp(1.2rem, 4.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  animation-delay: 0.34s;
+}
+
+.welcome__paper .welcome__place {
+  margin-top: 0.1rem;
+  color: $ink-2;
+  font-size: clamp(1.02rem, 4.1vw, 1.22rem);
+  line-height: 1.35;
+  animation-delay: 0.4s;
+}
+
+.welcome__paper .welcome__heading {
+  margin: 1.55rem 0 0.4rem;
+  font-size: clamp(1.1rem, 4.4vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  animation-delay: 0.5s;
+}
+
+.welcome__paper .welcome__abstract {
+  font-size: clamp(1.1rem, 4.4vw, 1.34rem);
+  line-height: 1.55;
+  animation-delay: 0.58s;
+
+  span {
+    display: block;
+    text-wrap: balance;
+  }
+}
+
+@media (max-height: 30em) and (orientation: landscape) {
+  .welcome__paper .welcome__title {
+    margin: 0.7rem 0;
+    font-size: 2.2rem;
+  }
+
+  .welcome__paper .welcome__author {
+    margin-top: 0.8rem;
+  }
+
+  .welcome__paper .welcome__heading {
+    margin-top: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-welcome] .welcome {
+    animation: welcome-fade 0.6s ease $welcome-stay both !important;
+  }
+
+  .welcome .welcome__page,
+  .welcome .welcome__page * {
+    animation: none !important;
+  }
+}
+
+@media print {
+  html[data-welcome] .welcome {
+    display: none;
+  }
+}

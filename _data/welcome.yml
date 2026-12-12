@@ -1,0 +1,35 @@
+- lang: en
+  title: "Welcome"
+  author: "Junhao Cai"
+  place: "Korea University"
+  heading: "Abstract"
+  lines:
+    - "Thanks for stopping by."
+    - "Have a great day, and good luck! ☀️🍀"
+
+- lang: ko
+  title: "환영합니다"
+  author: "채준호"
+  place: "고려대학교"
+  heading: "초록"
+  lines:
+    - "방문해 주셔서 감사합니다."
+    - "오늘도 좋은 하루 보내세요 ☀️🍀"
+
+- lang: zh
+  title: "欢迎"
+  author: "蔡俊豪"
+  place: "高丽大学"
+  heading: "摘要"
+  lines:
+    - "感谢来访！"
+    - "祝你今天开心，好运连连 ☀️🍀"
+
+- lang: zh-Hant
+  title: "歡迎"
+  author: "蔡俊豪"
+  place: "高麗大學"
+  heading: "摘要"
+  lines:
+    - "感謝來訪！"
+    - "祝你今天開心，好運連連 ☀️🍀"

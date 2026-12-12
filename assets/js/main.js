@@ -21,6 +21,8 @@ layout: null
 {% include js/section-band.js %}
 {% include js/section-jump.js %}
 {% include js/fold.js %}
+{% include js/bloom.js %}
+{% include js/welcome.js %}
 {% include js/glass-refraction.js %}
 {% include js/phd-year.js %}
 {% include js/preference.js %}

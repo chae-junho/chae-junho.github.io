@@ -20,6 +20,17 @@
     if (accent && /^[a-z0-9-]{1,24}$/.test(accent)) {
       root.setAttribute('data-accent', accent);
     }
+    var visit = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!(visit && visit.type === 'back_forward') && !/[?&]download\b/.test(location.search)) {
+      var device = String((navigator.languages && navigator.languages[0]) || navigator.language);
+      root.setAttribute('data-welcome', /^ko\b/i.test(device) ? 'ko' : /^zh\b.*(hant|tw|hk|mo)\b/i.test(device) ? 'zh-Hant' : /^zh\b/i.test(device) ? 'zh' : 'en');
+      if (document.hidden) {
+        root.setAttribute('data-welcome-wait', '');
+        document.addEventListener('visibilitychange', function () {
+          root.removeAttribute('data-welcome-wait');
+        }, { once: true });
+      }
+    }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!('IntersectionObserver' in window) || reduced) {
       return;

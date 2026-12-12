@@ -25,6 +25,7 @@ $themes: ({% for theme in site.data.themes %}"{{ theme.id }}": {{ theme.accent }
 @import "save-copy";
 @import "visit-log";
 @import "reveal";
+@import "welcome";
 @import "section-band";
 @import "print";
 @import "motion";

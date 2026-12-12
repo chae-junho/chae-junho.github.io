@@ -37,6 +37,10 @@ class Reveal {
     this.root.setAttribute('data-reveal', 'on');
   }
 
+  hold() {
+    this.root.setAttribute('data-reveal', 'held');
+  }
+
   onIntersect(entries) {
     if (this.paused) {
       return;
@@ -83,15 +87,27 @@ class Reveal {
     Dom.withoutTransition(element, () => element.classList.remove(this.shownClass));
   }
 
-  showVisible() {
+  waitingInWindow() {
     const height = window.innerHeight;
-    const visible = this.items.filter((element) => {
+    return this.items.filter((element) => {
       if (this.isShown(element) || element.offsetParent === null) {
         return false;
       }
       const box = element.getBoundingClientRect();
       return box.top < height && box.bottom > 0;
     });
+  }
+
+  settle() {
+    this.start();
+    const visible = this.waitingInWindow();
+    this.unobserve(visible);
+    visible.forEach((element) => Dom.withoutTransition(element, () => element.classList.add(this.shownClass)));
+    return visible;
+  }
+
+  showVisible() {
+    const visible = this.waitingInWindow();
     if (visible.length) {
       this.unobserve(visible);
       this.show(visible);

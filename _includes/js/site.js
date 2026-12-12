@@ -34,15 +34,24 @@ class Site {
     this.attempt(() => this.startAccentPicker(tint));
     this.attempt(() => this.startVisitors(tint));
     this.attempt(() => this.startNavigation(reveal));
-    if (reveal) {
-      this.attempt(() => reveal.start());
-    }
+    this.enter(reveal);
     const gate = this.attempt(() => CopyGate.create(() => new PageSaver().run()));
     if (gate) {
       this.attempt(() => gate.start());
       if (PageSaver.requested()) {
         this.attempt(() => gate.open());
       }
+    }
+  }
+
+  enter(reveal) {
+    const welcome = this.attempt(() => Welcome.create(this.root));
+    const arrive = (atOnce) => reveal && this.attempt(() => (atOnce ? reveal.settle() : reveal.start()));
+    if (welcome && reveal) {
+      reveal.hold();
+    }
+    if (!welcome || !this.attempt(() => welcome.start(arrive))) {
+      arrive();
     }
   }
 

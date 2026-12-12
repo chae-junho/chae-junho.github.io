@@ -1,0 +1,17 @@
+<div class="welcome" aria-hidden="true" data-nosnippet>
+<div class="welcome__shadow"></div>
+<div class="welcome__page">
+<span class="welcome__stamp">Junhao:{{ site.time | date: "%y%m.%d" }}v1&ensp;[cs.HI]&ensp;{{ site.time | date: "%-d %b %Y" }}</span>
+{%- for paper in site.data.welcome %}
+<div class="welcome__paper" lang="{{ paper.lang }}">
+<span class="welcome__rule welcome__rule--thick"></span>
+<p class="welcome__title"><span class="welcome__title-words">{{ paper.title }}</span> <span class="welcome__hand">👋</span></p>
+<span class="welcome__rule"></span>
+<p class="welcome__author">{{ paper.author }}</p>
+<p class="welcome__place">{{ paper.place }}</p>
+<p class="welcome__heading">{{ paper.heading }}</p>
+<p class="welcome__abstract">{% for line in paper.lines %}<span>{{ line }}</span>{% endfor %}</p>
+</div>
+{%- endfor %}
+</div>
+</div>
