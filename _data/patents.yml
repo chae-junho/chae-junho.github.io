@@ -1,5 +1,10 @@
 - kind: patent
   year: 2026
+  title: "System, Method and Computer Program for Input-Conditional Projection-based Source-Free Class Machine Unlearning"
+  authors: ["J Cai", "D Kim", "SI Choi", "J Park", "C Jin", "D Kim", "C Joo"]
+
+- kind: patent
+  year: 2026
   title: "Device and Method for Retain-Orthogonal Updates Based Machine Unlearning for Continual Diffusion Concept Erasure"
   authors: ["J Cai", "C Joo"]
 
@@ -42,7 +47,7 @@
 - kind: patent
   status: review
   year: 2026
-  count: 4
+  count: 3
 
 - kind: software
   year: 2024
