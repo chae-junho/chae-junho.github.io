@@ -1,4 +1,9 @@
 - year: 2026
+  venue: "CVPR 2027"
+  url: https://cvpr.thecvf.com/Conferences/2027
+  role: "Reviewer"
+
+- year: 2026
   venue: "AAAI 2027"
   url: https://aaai.org/conference/aaai/aaai-27/
   role: "Program Committee Member"
