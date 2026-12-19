@@ -1,5 +1,10 @@
 - kind: patent
   year: 2026
+  title: "Device and Method for Heterogeneity-Aware Dual-Source Data Procurement for Federated Learning"
+  authors: ["C Jin", "J Cai", "C Joo"]
+
+- kind: patent
+  year: 2026
   title: "System, Method and Computer Program for Input-Conditional Projection-based Source-Free Class Machine Unlearning"
   authors: ["J Cai", "D Kim", "SI Choi", "J Park", "C Jin", "D Kim", "C Joo"]
 
@@ -47,7 +52,7 @@
 - kind: patent
   status: review
   year: 2026
-  count: 3
+  count: 2
 
 - kind: software
   year: 2024
